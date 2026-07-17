@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GalaxyEmpire Store</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Tahoma,Arial,sans-serif;background:#050008;color:#fff;min-height:100vh;overflow-x:hidden}
+    body:before{content:"18 19 DEY";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:13vw;font-weight:900;letter-spacing:10px;color:rgba(255,0,0,.09);z-index:-3;transform:rotate(-14deg);white-space:nowrap}
+    body:after{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 10%,rgba(255,0,60,.35),transparent 30%),radial-gradient(circle at 80% 20%,rgba(120,0,255,.25),transparent 30%),linear-gradient(135deg,#070008 0%,#160006 45%,#070008 100%);z-index:-4}
+    .stars{position:fixed;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:42px 42px;opacity:.07;z-index:-2}
+    .nav{position:sticky;top:0;z-index:5;background:rgba(5,0,8,.75);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,0,60,.35)}
+    .nav-inner{max-width:1180px;margin:auto;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#ff003c,#7b00ff);display:grid;place-items:center;box-shadow:0 0 28px rgba(255,0,60,.5)}
+    .nav a{color:#ddd;text-decoration:none;margin:0 8px;font-size:14px}.btn{border:0;padding:12px 18px;border-radius:14px;background:linear-gradient(135deg,#ff003c,#7b00ff);color:#fff;font-weight:900;text-decoration:none;display:inline-block;box-shadow:0 0 26px rgba(255,0,60,.35);cursor:pointer}
+    .hero{max-width:1180px;margin:auto;padding:70px 16px 45px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}.badge{display:inline-flex;padding:8px 13px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.06);color:#ffd6df;font-size:13px}.hero h1{font-size:54px;line-height:1.2;margin:18px 0;background:linear-gradient(90deg,#fff,#ff3868,#b36bff);-webkit-background-clip:text;color:transparent}.hero p{color:#d2c6d8;font-size:17px;line-height:2}.hero-card{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:28px;padding:24px;box-shadow:0 0 60px rgba(255,0,60,.15)}
+    .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.stat div{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px;text-align:center}.stat b{display:block;color:#ff3868;font-size:22px}.stat span{color:#bbb;font-size:13px}
+    section{max-width:1180px;margin:auto;padding:45px 16px}.title{font-size:30px;margin-bottom:10px}.sub{color:#bdb2c6;margin-bottom:24px;line-height:1.8}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.035));border-radius:24px;padding:20px;position:relative;overflow:hidden}.card:before{content:"";position:absolute;top:-70px;left:-70px;width:150px;height:150px;background:rgba(255,0,60,.18);filter:blur(35px)}.card h3{font-size:22px;margin-bottom:8px}.price{font-size:28px;color:#ff3868;font-weight:900;margin:14px 0}.items{list-style:none;margin:14px 0}.items li{color:#ddd;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07)}.tag{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,0,60,.15);color:#ff9ab0;font-size:12px;margin-bottom:10px}.rank-vip{color:#ffdf45}.rank-mvp{color:#45d9ff}.rank-galaxy{color:#d88cff}.rainbow{font-weight:900;background:linear-gradient(90deg,#ff3333,#ffae00,#ffff00,#00ff66,#00c8ff,#b000ff);-webkit-background-clip:text;color:transparent}.order{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.28);border-radius:22px;padding:18px}label{display:block;margin:12px 0 6px;color:#eee}input,select,textarea{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;outline:none}textarea{min-height:90px}.cards{display:grid;gap:12px}.bank{padding:15px;border-radius:18px;background:rgba(255,0,60,.12);border:1px solid rgba(255,0,60,.25);direction:ltr;text-align:center;font-size:19px;font-weight:900}.copy{font-size:12px;color:#bbb;margin-top:6px;text-align:center}.footer{text-align:center;color:#999;padding:35px;border-top:1px solid rgba(255,255,255,.1);margin-top:40px}.note{background:rgba(255,0,60,.12);border:1px solid rgba(255,0,60,.25);border-radius:18px;padding:14px;color:#ffd6df;line-height:1.8}.cmd{direction:ltr;text-align:left;background:#07020a;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;color:#bfffbf;margin-top:10px;white-space:pre-wrap}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:36px}.hero h1{font-size:38px}.grid{grid-template-columns:1fr}.order{grid-template-columns:1fr}.nav-inner{flex-wrap:wrap}.links{display:none}.stat{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <nav class="nav"><div class="nav-inner"><div class="brand"><div class="logo">🌌</div><span>GalaxyEmpire Store</span></div><div class="links"><a href="#coins">Galaxy Coins</a><a href="#ranks">Rank Gift</a><a href="#tags">Tags</a><a href="#order">Order</a></div><a class="btn" href="#order">خرید GC</a></div></nav>
+  <header class="hero"><div><span class="badge">18 19 DEY RED EDITION</span><h1>فروشگاه رسمی GalaxyEmpire</h1><p>Galaxy Coin بخر، داخل سرور Rank Gift کن، تگ‌های خاص بگیر و کنار اسمت بدرخش. طراحی قرمز 18 19 Dey با استایل LunaMC.</p><div style="margin-top:22px"><a class="btn" href="#coins">دیدن پکیج‌ها</a></div></div><div class="hero-card"><h2>🌌 GalaxyEmpire</h2><p>IP: <b>GalaxyEmpire.aternos.me</b></p><div class="stat"><div><b>GC</b><span>Special Money</span></div><div><b>Gift</b><span>Rank System</span></div><div><b>Tags</b><span>Rainbow</span></div></div><div class="note" style="margin-top:16px">بعد از پرداخت، رسید را برای ادمین بفرست. ادمین با دستور <b>/gcoin add Player Amount</b> موجودی GC را اضافه می‌کند.</div></div></header>
+  <section id="coins"><h2 class="title">💎 خرید Galaxy Coins</h2><p class="sub">این پول مخصوص سایت است و با پول داخل بازی فرق دارد.</p><div class="grid">
+    <div class="card"><span class="tag">Starter</span><h3>100 GC</h3><div class="price">30,000 تومان</div><ul class="items"><li>برای تگ‌های ساده</li><li>تحویل بعد از تایید رسید</li></ul><a class="btn" href="#order">خرید</a></div>
+    <div class="card"><span class="tag">Popular</span><h3>250 GC</h3><div class="price">70,000 تومان</div><ul class="items"><li>مناسب خرید Tag</li><li>قیمت اقتصادی</li></ul><a class="btn" href="#order">خرید</a></div>
+    <div class="card"><span class="tag">Best</span><h3>500 GC</h3><div class="price">130,000 تومان</div><ul class="items"><li>برای MVP+ یا Rainbow</li><li>پیشنهادی</li></ul><a class="btn" href="#order">خرید</a></div>
+    <div class="card"><span class="tag">Pro</span><h3>1000 GC</h3><div class="price">240,000 تومان</div><ul class="items"><li>برای Galaxy Rank Gift</li><li>مناسب پلیرهای فعال</li></ul><a class="btn" href="#order">خرید</a></div>
+    <div class="card"><span class="tag">Elite</span><h3>2000 GC</h3><div class="price">450,000 تومان</div><ul class="items"><li>چند Rank Gift</li><li>تگ‌های خاص</li></ul><a class="btn" href="#order">خرید</a></div>
+    <div class="card"><span class="tag">Legend</span><h3>5000 GC</h3><div class="price">1,000,000 تومان</div><ul class="items"><li>پکیج بزرگ</li><li>برای RankGifted ها</li></ul><a class="btn" href="#order">خرید</a></div>
+  </div></section>
+  <section id="ranks"><h2 class="title">🎁 Rank Gift Prices</h2><p class="sub">بعد از خرید GC داخل سرور بزن: <b>/rgift PlayerName mvp 30d</b></p><div class="grid">
+    <div class="card"><h3 class="rank-vip">VIP 30d</h3><div class="price">100 GC</div><div class="cmd">/rgift Player vip 30d</div></div>
+    <div class="card"><h3 class="rank-vip">VIP+ 30d</h3><div class="price">180 GC</div><div class="cmd">/rgift Player vipplus 30d</div></div>
+    <div class="card"><h3 class="rank-mvp">MVP 30d</h3><div class="price">350 GC</div><div class="cmd">/rgift Player mvp 30d</div></div>
+    <div class="card"><h3 class="rank-mvp">MVP+ 30d</h3><div class="price">500 GC</div><div class="cmd">/rgift Player mvpplus 30d</div></div>
+    <div class="card"><h3 class="rank-galaxy">MVP++ 30d</h3><div class="price">650 GC</div><div class="cmd">/rgift Player mvpplusplus 30d</div></div>
+    <div class="card"><h3 class="rank-galaxy">GALAXY 30d</h3><div class="price">800 GC</div><div class="cmd">/rgift Player galaxy 30d</div></div>
+  </div></section>
+  <section id="tags"><h2 class="title">🏷️ Tags</h2><p class="sub">داخل سرور با /tags خرید کن یا تگ‌هایی که داری را با /mytags انتخاب کن.</p><div class="grid">
+    <div class="card"><h3>&2I&fR&cA&2N</h3><div class="price">300 GC</div></div><div class="card"><h3 class="rainbow">RANKGIFTED</h3><div class="price">Auto</div><p>وقتی Rank Gift کنی با تعداد گیفت جلوی اسمت میاد.</p></div><div class="card"><h3 class="rainbow">RAINBOW</h3><div class="price">500 GC</div></div>
+    <div class="card"><h3>✦ GALAXY ✦</h3><div class="price">350 GC</div></div><div class="card"><h3>VOID</h3><div class="price">750 GC</div></div><div class="card"><h3>Emperor</h3><div class="price">900 GC</div></div>
+  </div></section>
+  <section id="order"><h2 class="title">🧾 ثبت سفارش</h2><p class="sub">اطلاعات را پر کن، متن سفارش را کپی کن و همراه رسید برای ادمین بفرست.</p><div class="order"><div class="box"><label>نام ماینکرفت</label><input id="mcname" placeholder="مثلاً ParsaX"><label>پکیج</label><select id="pack"><option>100 GC - 30,000 Toman</option><option>250 GC - 70,000 Toman</option><option>500 GC - 130,000 Toman</option><option>1000 GC - 240,000 Toman</option><option>2000 GC - 450,000 Toman</option><option>5000 GC - 1,000,000 Toman</option></select><label>توضیحات</label><textarea id="desc" placeholder="مثلاً برای خرید Rank Gift"></textarea><button class="btn" style="margin-top:14px" onclick="makeOrder()">ساخت متن سفارش</button><textarea id="result" readonly style="margin-top:14px"></textarea></div><div class="box"><h3>💳 کارت‌های پرداخت</h3><div class="cards"><div><div class="bank">6219861402420045</div><div class="copy">کارت اول</div></div><div><div class="bank">6219861850311746</div><div class="copy">کارت دوم</div></div></div><div class="note" style="margin-top:16px">بعد از کارت‌به‌کارت، اسکرین‌شات رسید + متن سفارش را برای ادمین بفرست. تحویل GC دستی انجام می‌شود.</div></div></div></section>
+  <footer class="footer">GalaxyEmpire Store • 18 19 DEY RED EDITION • IP: GalaxyEmpire.aternos.me</footer>
+  <script>
+    function makeOrder(){
+      const name=document.getElementById('mcname').value||'PlayerName';
+      const pack=document.getElementById('pack').value;
+      const desc=document.getElementById('desc').value||'-';
+      document.getElementById('result').value=`سلام، سفارش GalaxyEmpire Store\nMinecraft: ${name}\nPackage: ${pack}\nDesc: ${desc}\nرسید پرداخت ارسال شد.`;
+    }
+  </script>
+</body>
+</html>
